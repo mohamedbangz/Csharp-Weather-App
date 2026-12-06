@@ -1,0 +1,47 @@
+﻿@model WeatherApp.Models.WeatherViewModel
+@{
+    ViewData[  "Title"] = "Weather Search";
+
+}
+<div class="text-center">
+    <h1 class="display-4">Weather Search</h1>
+    <p>Find the average temperature for a city.</p>
+
+    
+</div>
+<div style="max-width: 400px; margin: auto;">
+    <form asp-action="Index" method="post">
+        <div class="form-group mb-3">
+            <label >Country</label>
+            <input type="text" name="country" class="form-control" required />
+
+        </div>
+        <div class="form-group mb-3">
+            <label >City</label>
+            <input type="text" name="city" class="form-control" required />
+        </div>
+        <div class="form-group mb-3">
+            <label >Month</label>
+            <input type="text" name="month" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Get Temperature</button>
+    </form>
+    @if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+
+    {
+        <div class="alert alert-success mt-3">
+            <h4>Result:</h4>
+           <P> The average temperature in @Model.City, @Model.Country for @Model.Month is @Model.AverageTemp  C</P>
+           <p>Note: Temperature is in Celsius.</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+    {
+        <div class="alert alert-danger mt-3">
+            <h4>Error:</h4>
+            <p>@Model.ErrorMessage</p>
+        </div>
+    }       
+    
+        </div>
+    
